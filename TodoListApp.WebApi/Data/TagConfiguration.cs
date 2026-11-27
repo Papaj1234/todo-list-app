@@ -13,10 +13,4 @@ public class TagConfiguration : IEntityTypeConfiguration<Tag>
         builder.HasKey(t => t.Id);
         builder.Property(t => t.Name).IsRequired().HasMaxLength(50);
         builder.HasIndex(t => t.Name).IsUnique();
-
-        builder.HasData(
-            new Tag { Id = 1, Name = "urgent" },
-            new Tag { Id = 2, Name = "work" },
-            new Tag { Id = 3, Name = "personal" });
-    }
 }

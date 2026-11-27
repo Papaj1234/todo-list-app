@@ -24,10 +24,4 @@ public class TodoListConfiguration : IEntityTypeConfiguration<TodoList>
             .WithOne(s => s.TodoList)
             .HasForeignKey(s => s.TodoListId)
             .OnDelete(DeleteBehavior.Cascade);
-
-        builder.HasData(
-            new TodoList { Id = 1, Title = "Work", Description = "Tasks related to work projects", OwnerId = "user-1" },
-            new TodoList { Id = 2, Title = "Home", Description = "Household chores", OwnerId = "user-1" },
-            new TodoList { Id = 3, Title = "Study", Description = "University assignments", OwnerId = "user-2" });
-    }
 }
