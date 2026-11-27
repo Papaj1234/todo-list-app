@@ -13,4 +13,5 @@ public class CommentConfiguration : IEntityTypeConfiguration<Comment>
         builder.HasKey(c => c.Id);
         builder.Property(c => c.Text).IsRequired().HasMaxLength(1000);
         builder.Property(c => c.AuthorId).IsRequired().HasMaxLength(450);
+    }
 }

@@ -5,7 +5,7 @@ namespace TodoListApp.WebApi;
 
 public static class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
 
@@ -15,10 +15,17 @@ public static class Program
 
         var app = builder.Build();
 
+        using (var scope = app.Services.CreateScope())
+        {
+            var context = scope.ServiceProvider.GetRequiredService<TodoListDbContext>();
+            await context.Database.MigrateAsync().ConfigureAwait(false);
+            await DbSeeder.SeedAsync(context).ConfigureAwait(false);
+        }
+
         app.UseHttpsRedirection();
         app.UseAuthorization();
         app.MapControllers();
 
-        app.Run();
+        await app.RunAsync().ConfigureAwait(false);
     }
 }

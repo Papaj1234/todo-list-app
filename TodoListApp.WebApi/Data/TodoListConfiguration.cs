@@ -24,4 +24,5 @@ public class TodoListConfiguration : IEntityTypeConfiguration<TodoList>
             .WithOne(s => s.TodoList)
             .HasForeignKey(s => s.TodoListId)
             .OnDelete(DeleteBehavior.Cascade);
+    }
 }

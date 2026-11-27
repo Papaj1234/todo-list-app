@@ -13,4 +13,5 @@ public class TodoListShareConfiguration : IEntityTypeConfiguration<TodoListShare
         builder.HasKey(s => new { s.TodoListId, s.UserId });
         builder.Property(s => s.UserId).IsRequired().HasMaxLength(450);
         builder.Property(s => s.Role).HasConversion<string>().HasMaxLength(20);
+    }
 }

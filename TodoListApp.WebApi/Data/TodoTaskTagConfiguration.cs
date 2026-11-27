@@ -16,4 +16,5 @@ public class TodoTaskTagConfiguration : IEntityTypeConfiguration<TodoTaskTag>
             .WithMany(t => t.TaskTags)
             .HasForeignKey(tt => tt.TagId)
             .OnDelete(DeleteBehavior.Cascade);
+    }
 }
