@@ -8,19 +8,5 @@ public class TodoListDto
 
     public string? Description { get; set; }
 
-    public int TasksCount { get; } = = string.Empty;
+    public int TasksCount { get; set; }
 }
-
-
-/*  public int Id { get; set; }
-
-    public string Title { get; set; } = string.Empty;
-
-    public string? Description { get; set; }
-
-    public string OwnerId { get; set; } = string.Empty;
-
-    public ICollection<TodoTask> Tasks { get; } = new List<TodoTask>();
-
-    public ICollection<TodoListShare> Shares { get; } = new List<TodoListShare>();
-*/
