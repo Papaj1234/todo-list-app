@@ -12,7 +12,7 @@ using TodoListApp.WebApi.Data;
 namespace TodoListApp.WebApi.Migrations
 {
     [DbContext(typeof(TodoListDbContext))]
-    [Migration("20261120212104_InitialCreate")]
+    [Migration("20261127173214_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -54,32 +54,6 @@ namespace TodoListApp.WebApi.Migrations
                     b.HasIndex("TodoTaskId");
 
                     b.ToTable("Comments");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            AuthorId = "user-1",
-                            CreatedDate = new DateTime(2026, 11, 2, 9, 30, 0, 0, DateTimeKind.Utc),
-                            Text = "Started working on it",
-                            TodoTaskId = 1
-                        },
-                        new
-                        {
-                            Id = 2,
-                            AuthorId = "user-2",
-                            CreatedDate = new DateTime(2026, 11, 3, 11, 0, 0, 0, DateTimeKind.Utc),
-                            Text = "Need data from analytics",
-                            TodoTaskId = 1
-                        },
-                        new
-                        {
-                            Id = 3,
-                            AuthorId = "user-1",
-                            CreatedDate = new DateTime(2026, 11, 3, 19, 0, 0, 0, DateTimeKind.Utc),
-                            Text = "Done, everything bought",
-                            TodoTaskId = 3
-                        });
                 });
 
             modelBuilder.Entity("TodoListApp.WebApi.Entities.Tag", b =>
@@ -101,23 +75,6 @@ namespace TodoListApp.WebApi.Migrations
                         .IsUnique();
 
                     b.ToTable("Tags");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Name = "urgent"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Name = "work"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Name = "personal"
-                        });
                 });
 
             modelBuilder.Entity("TodoListApp.WebApi.Entities.TodoList", b =>
@@ -145,29 +102,6 @@ namespace TodoListApp.WebApi.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("TodoLists");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Description = "Tasks related to work projects",
-                            OwnerId = "user-1",
-                            Title = "Work"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Description = "Household chores",
-                            OwnerId = "user-1",
-                            Title = "Home"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Description = "University assignments",
-                            OwnerId = "user-2",
-                            Title = "Study"
-                        });
                 });
 
             modelBuilder.Entity("TodoListApp.WebApi.Entities.TodoListShare", b =>
@@ -187,26 +121,6 @@ namespace TodoListApp.WebApi.Migrations
                     b.HasKey("TodoListId", "UserId");
 
                     b.ToTable("TodoListShares");
-
-                    b.HasData(
-                        new
-                        {
-                            TodoListId = 1,
-                            UserId = "user-2",
-                            Role = "Editor"
-                        },
-                        new
-                        {
-                            TodoListId = 1,
-                            UserId = "user-3",
-                            Role = "Viewer"
-                        },
-                        new
-                        {
-                            TodoListId = 3,
-                            UserId = "user-1",
-                            Role = "Viewer"
-                        });
                 });
 
             modelBuilder.Entity("TodoListApp.WebApi.Entities.TodoTask", b =>
@@ -250,51 +164,6 @@ namespace TodoListApp.WebApi.Migrations
                     b.HasIndex("TodoListId");
 
                     b.ToTable("TodoTasks");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            AssigneeId = "user-1",
-                            CreatedDate = new DateTime(2026, 11, 1, 9, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Summarize completed stories",
-                            DueDate = new DateTime(2026, 11, 20, 18, 0, 0, 0, DateTimeKind.Utc),
-                            Status = "InProgress",
-                            Title = "Prepare sprint report",
-                            TodoListId = 1
-                        },
-                        new
-                        {
-                            Id = 2,
-                            AssigneeId = "user-2",
-                            CreatedDate = new DateTime(2026, 11, 2, 10, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Review pull requests from the team",
-                            DueDate = new DateTime(2026, 11, 15, 18, 0, 0, 0, DateTimeKind.Utc),
-                            Status = "NotStarted",
-                            Title = "Code review",
-                            TodoListId = 1
-                        },
-                        new
-                        {
-                            Id = 3,
-                            AssigneeId = "user-1",
-                            CreatedDate = new DateTime(2026, 11, 3, 8, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Milk, bread, eggs",
-                            Status = "Completed",
-                            Title = "Buy groceries",
-                            TodoListId = 2
-                        },
-                        new
-                        {
-                            Id = 4,
-                            AssigneeId = "user-2",
-                            CreatedDate = new DateTime(2026, 11, 4, 12, 0, 0, 0, DateTimeKind.Utc),
-                            Description = "Lab work on process memory",
-                            DueDate = new DateTime(2026, 11, 25, 23, 59, 0, 0, DateTimeKind.Utc),
-                            Status = "NotStarted",
-                            Title = "Finish OS lab",
-                            TodoListId = 3
-                        });
                 });
 
             modelBuilder.Entity("TodoListApp.WebApi.Entities.TodoTaskTag", b =>
@@ -310,28 +179,6 @@ namespace TodoListApp.WebApi.Migrations
                     b.HasIndex("TagId");
 
                     b.ToTable("TodoTaskTags");
-
-                    b.HasData(
-                        new
-                        {
-                            TodoTaskId = 1,
-                            TagId = 1
-                        },
-                        new
-                        {
-                            TodoTaskId = 1,
-                            TagId = 2
-                        },
-                        new
-                        {
-                            TodoTaskId = 2,
-                            TagId = 2
-                        },
-                        new
-                        {
-                            TodoTaskId = 3,
-                            TagId = 3
-                        });
                 });
 
             modelBuilder.Entity("TodoListApp.WebApi.Entities.Comment", b =>

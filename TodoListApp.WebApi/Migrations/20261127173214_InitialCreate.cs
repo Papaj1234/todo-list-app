@@ -3,8 +3,6 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
-
 namespace TodoListApp.WebApi.Migrations
 {
     /// <inheritdoc />
@@ -129,68 +127,6 @@ namespace TodoListApp.WebApi.Migrations
                         principalTable: "TodoTasks",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.InsertData(
-                table: "Tags",
-                columns: new[] { "Id", "Name" },
-                values: new object[,]
-                {
-                    { 1, "urgent" },
-                    { 2, "work" },
-                    { 3, "personal" }
-                });
-
-            migrationBuilder.InsertData(
-                table: "TodoLists",
-                columns: new[] { "Id", "Description", "OwnerId", "Title" },
-                values: new object[,]
-                {
-                    { 1, "Tasks related to work projects", "user-1", "Work" },
-                    { 2, "Household chores", "user-1", "Home" },
-                    { 3, "University assignments", "user-2", "Study" }
-                });
-
-            migrationBuilder.InsertData(
-                table: "TodoListShares",
-                columns: new[] { "TodoListId", "UserId", "Role" },
-                values: new object[,]
-                {
-                    { 1, "user-2", "Editor" },
-                    { 1, "user-3", "Viewer" },
-                    { 3, "user-1", "Viewer" }
-                });
-
-            migrationBuilder.InsertData(
-                table: "TodoTasks",
-                columns: new[] { "Id", "AssigneeId", "CreatedDate", "Description", "DueDate", "Status", "Title", "TodoListId" },
-                values: new object[,]
-                {
-                    { 1, "user-1", new DateTime(2026, 11, 1, 9, 0, 0, 0, DateTimeKind.Utc), "Summarize completed stories", new DateTime(2026, 11, 20, 18, 0, 0, 0, DateTimeKind.Utc), "InProgress", "Prepare sprint report", 1 },
-                    { 2, "user-2", new DateTime(2026, 11, 2, 10, 0, 0, 0, DateTimeKind.Utc), "Review pull requests from the team", new DateTime(2026, 11, 15, 18, 0, 0, 0, DateTimeKind.Utc), "NotStarted", "Code review", 1 },
-                    { 3, "user-1", new DateTime(2026, 11, 3, 8, 0, 0, 0, DateTimeKind.Utc), "Milk, bread, eggs", null, "Completed", "Buy groceries", 2 },
-                    { 4, "user-2", new DateTime(2026, 11, 4, 12, 0, 0, 0, DateTimeKind.Utc), "Lab work on process memory", new DateTime(2026, 11, 25, 23, 59, 0, 0, DateTimeKind.Utc), "NotStarted", "Finish OS lab", 3 }
-                });
-
-            migrationBuilder.InsertData(
-                table: "Comments",
-                columns: new[] { "Id", "AuthorId", "CreatedDate", "Text", "TodoTaskId" },
-                values: new object[,]
-                {
-                    { 1, "user-1", new DateTime(2026, 11, 2, 9, 30, 0, 0, DateTimeKind.Utc), "Started working on it", 1 },
-                    { 2, "user-2", new DateTime(2026, 11, 3, 11, 0, 0, 0, DateTimeKind.Utc), "Need data from analytics", 1 },
-                    { 3, "user-1", new DateTime(2026, 11, 3, 19, 0, 0, 0, DateTimeKind.Utc), "Done, everything bought", 3 }
-                });
-
-            migrationBuilder.InsertData(
-                table: "TodoTaskTags",
-                columns: new[] { "TagId", "TodoTaskId" },
-                values: new object[,]
-                {
-                    { 1, 1 },
-                    { 2, 1 },
-                    { 2, 2 },
-                    { 3, 3 }
                 });
 
             migrationBuilder.CreateIndex(
