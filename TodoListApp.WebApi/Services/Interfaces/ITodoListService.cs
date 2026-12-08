@@ -1,6 +1,6 @@
-namespace TodoListApp.WebApi.Services;
-
 using TodoListApp.WebApi.Models;
+
+namespace TodoListApp.WebApi.Services.Interfaces;
 
 public interface ITodoListService
 {
