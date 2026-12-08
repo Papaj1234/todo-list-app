@@ -1,5 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using TodoListApp.WebApi.Data;
+using TodoListApp.WebApi.Services;
+using TodoListApp.WebApi.Services.Interfaces;
 
 namespace TodoListApp.WebApi;
 
@@ -12,7 +14,9 @@ public static class Program
         builder.Services.AddControllers();
         builder.Services.AddDbContext<TodoListDbContext>(options =>
             options.UseSqlServer(builder.Configuration.GetConnectionString("TodoListDb")));
-        builder.Services.AddScoped<ITodoLisyService, TodoListService>();
+
+        builder.Services.AddScoped<ITodoListService, TodoListService>();
+        builder.Services.AddScoped<ICurrentUserService, StubCurrentUserService>();
 
         var app = builder.Build();
 
@@ -26,7 +30,6 @@ public static class Program
         app.UseHttpsRedirection();
         app.UseAuthorization();
         app.MapControllers();
-        
 
         await app.RunAsync().ConfigureAwait(false);
     }
