@@ -12,6 +12,7 @@ public static class Program
         builder.Services.AddControllers();
         builder.Services.AddDbContext<TodoListDbContext>(options =>
             options.UseSqlServer(builder.Configuration.GetConnectionString("TodoListDb")));
+        builder.Services.AddScoped<ITodoLisyService, TodoListService>();
 
         var app = builder.Build();
 
@@ -25,6 +26,7 @@ public static class Program
         app.UseHttpsRedirection();
         app.UseAuthorization();
         app.MapControllers();
+        
 
         await app.RunAsync().ConfigureAwait(false);
     }
