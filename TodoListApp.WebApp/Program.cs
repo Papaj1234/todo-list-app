@@ -1,4 +1,7 @@
-﻿namespace TodoListApp.WebApp;
+﻿using TodoListApp.WebApp.Services;
+using TodoListApp.WebApp.Services.Interfaces;
+
+namespace TodoListApp.WebApp;
 
 public static class Program
 {
@@ -7,6 +10,14 @@ public static class Program
         var builder = WebApplication.CreateBuilder(args);
 
         builder.Services.AddControllersWithViews();
+
+        var apiBaseUrl = builder.Configuration["WebApi:BaseUrl"]
+            ?? throw new InvalidOperationException("WebApi:BaseUrl is not configured.");
+
+        builder.Services.AddHttpClient<ITodoListApiClient, TodoListApiClient>(client =>
+        {
+            client.BaseAddress = new Uri(apiBaseUrl);
+        });
 
         var app = builder.Build();
 
@@ -18,13 +29,12 @@ public static class Program
 
         app.UseHttpsRedirection();
         app.UseRouting();
-
         app.UseAuthorization();
 
         app.MapStaticAssets();
         app.MapControllerRoute(
-            name: "default",
-            pattern: "{controller=Home}/{action=Index}/{id?}")
+                name: "default",
+                pattern: "{controller=Home}/{action=Index}/{id?}")
             .WithStaticAssets();
 
         app.Run();
