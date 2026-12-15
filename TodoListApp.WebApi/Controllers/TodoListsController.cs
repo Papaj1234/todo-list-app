@@ -6,12 +6,12 @@ namespace TodoListApp.WebApi.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class TodoListController : ControllerBase
+public class TodoListsController : ControllerBase
 {
     private readonly ITodoListService todoListService;
     private readonly ICurrentUserService currentUser;
 
-    public TodoListController(ITodoListService todoListService, ICurrentUserService currentUser)
+    public TodoListsController(ITodoListService todoListService, ICurrentUserService currentUser)
     {
         this.todoListService = todoListService;
         this.currentUser = currentUser;
